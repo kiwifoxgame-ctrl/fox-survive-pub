@@ -75,7 +75,18 @@
   (function () {
     var root = document.getElementById('foxBoot'); if (!root) return;
     var $ = function (id) { return document.getElementById(id); };
-    var T = ['', '載入中… {0}%', ['小提示：技能滿級，再帶著對應的被動，就能進化', '小提示：精英異獸會掉寶箱，寶箱可以直接觸發進化', '小提示：首領閃紅光時準備閃開', '小提示：靈玉可以點亮技能樹，隨時能免費重置', '小提示：電腦可以用 WASD 或方向鍵移動']];
+    var lang = 'zh-TW';
+    try { lang = localStorage.getItem('foxsurvive.lang') || ''; if (!lang && localStorage.getItem('foxsurvive.save.v1')) lang = 'zh-TW'; } catch (e) {}
+    if (!lang) { var n = navigator.webdriver ? '' : (navigator.language || '').toLowerCase(); lang = /^zh-(cn|sg|my|hans)/.test(n) ? 'zh-CN' : /^zh/.test(n) || !n ? 'zh-TW' : /^ja/.test(n) ? 'ja' : 'en'; }
+    // 各語言：[標題, 副標, 進度, 小提示]（判斷方式和 core/I18n.ts 的 detect 一樣）
+    var T = {
+      'zh-TW': ['仙狐倖存者', '獸潮十五分，一狐守荒淵', '載入中… {0}%', ['小提示：技能滿級，再帶著對應的被動，就能進化', '小提示：精英異獸會掉寶箱，寶箱可以直接觸發進化', '小提示：首領閃紅光時準備閃開', '小提示：首領放全屏技時，快躲進金色光圈', '小提示：靈玉可以點亮技能樹，隨時能免費重置', '小提示：電腦可以用 WASD 或方向鍵移動']],
+      'zh-CN': ['仙狐幸存者', '兽潮十五分，一狐守荒渊', '加载中… {0}%', ['小提示：技能满级，再带着对应的被动，就能进化', '小提示：精英异兽会掉宝箱，宝箱可以直接触发进化', '小提示：首领闪红光时准备闪开', '小提示：首领放全屏技时，快躲进金色光圈', '小提示：灵玉可以点亮技能树，随时能免费重置', '小提示：电脑可以用 WASD 或方向键移动']],
+      'en': ['Fox Survivors', 'Fifteen minutes of beasts. One fox holds the Abyss.', 'Loading... {0}%', ['Tip: Max a skill and carry its matching passive to evolve it', 'Tip: Elite beasts drop chests, and chests can trigger an evolution', 'Tip: Get ready to dodge when a boss flashes red', 'Tip: When a boss charges its ultimate, run into a golden circle', 'Tip: Spend Spirit Jade on the Skill Tree; resets are free', 'Tip: On a computer, move with WASD or the arrow keys']],
+      'ja': ['仙狐サバイバー', '獣潮十五分、一狐、荒淵を守る', '読み込み中… {0}%', ['ヒント：スキルを最大まで上げ、対応するパッシブを持つと進化できる', 'ヒント：エリート異獣は宝箱を落とす。宝箱で進化することもある', 'ヒント：ボスが赤く光ったら回避の準備を', 'ヒント：ボスの全画面技は金色の光輪に逃げ込もう', 'ヒント：霊玉でスキルツリーを強化。リセットはいつでも無料', 'ヒント：パソコンでは WASD か矢印キーで移動']]
+    }[lang];
+    document.title = T[0]; var logo = root.querySelector('.logo b'); if (logo) { logo.textContent = T[0]; if (T[0].length > 6 && !/^[\x00-\x7f]+$/.test(T[0])) { logo.style.fontSize = 'min(10.5vw, 6vh)'; logo.style.letterSpacing = '.04em'; logo.style.whiteSpace = 'nowrap'; } else if (T[0].length > 11) { logo.style.fontSize = 'min(11vw, 6.2vh)'; logo.style.letterSpacing = '.02em'; logo.style.whiteSpace = 'nowrap'; } }
+    $('foxBootSub').textContent = T[1]; T = ['', T[2], T[3]]; $('foxBootMsg').textContent = T[1].replace(' {0}%', '');
     var tips = T ? T[2] : [], ti = Math.floor(Math.random() * (tips.length || 1));
     var tipEl = $('foxBootTip');
     function nextTip() { if (!tips.length || !root.isConnected) return; tipEl.style.opacity = 0; setTimeout(function () { tipEl.textContent = tips[ti++ % tips.length]; tipEl.style.opacity = .85; }, 400); }
@@ -136,5 +147,7 @@
     System.import('./index.js').catch(function(err) { console.error(err); })
 </script>
 
+<!-- 維護公告（官網的 notice.js，五款共用；見 fox-official-web-pub README） -->
+<script async src="https://kiwifoxgame-ctrl.github.io/fox-official-web-pub/notice.js" data-game="foxsurvive" data-lang-key="foxsurvive.lang"></script>
 </body>
 </html>

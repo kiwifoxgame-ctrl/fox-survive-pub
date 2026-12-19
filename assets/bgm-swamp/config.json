@@ -1,0 +1,1 @@
+{"importBase":"import","nativeBase":"native","name":"bgm-swamp","deps":[],"uuids":["21nLGRSCVAnpIpBFVOOZjr"],"paths":{"0":["bgm",0,1]},"scenes":{},"packs":{},"versions":{"import":[],"native":[]},"redirect":[],"debug":false,"extensionMap":{},"hasPreloadScript":true,"dependencyRelationships":{},"types":["cc.AudioClip"]}
